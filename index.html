@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta · Milagros Posh</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;0,700;1,300;1,600&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:       #FAFAF8;
+    --white:    #FFFFFF;
+    --ink:      #141210;
+    --dark:     #1E1B18;
+    --mid:      #6B6460;
+    --pale:     #E8E4DF;
+    --sand:     #F2EDE6;
+    --line:     #E0DAD3;
+    --rose:     #B84060;
+    --rose-d:   #8C2A44;
+    --rose-lt:  #FAF0F3;
+    --gold:     #A07830;
+    --gold-lt:  #FBF5EC;
+    --sage:     #4A7860;
+    --sage-lt:  #EDF4F0;
+    --r:        10px;
+    --pad:      80px;
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    background: var(--ink);
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover-noise {
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+    opacity: .4;
+    pointer-events: none;
+  }
+  .cover-accent {
+    position: absolute;
+    top: -180px; right: -180px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(184,64,96,.20) 0%, transparent 68%);
+    pointer-events: none;
+  }
+  .cover-accent-2 {
+    position: absolute;
+    bottom: -120px; left: 60px;
+    width: 340px; height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(160,120,48,.12) 0%, transparent 68%);
+    pointer-events: none;
+  }
+  .cover-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 80px var(--pad) 60px;
+    position: relative; z-index: 1;
+  }
+  .cover-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--rose);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    opacity: .9;
+  }
+  .cover h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 7vw, 88px);
+    font-weight: 300;
+    color: #F5F0EC;
+    line-height: 1.02;
+    margin-bottom: 32px;
+    letter-spacing: -1px;
+    max-width: 680px;
+  }
+  .cover h1 strong {
+    font-weight: 700;
+    color: var(--white);
+    display: block;
+  }
+  .cover h1 em {
+    font-style: italic;
+    color: #C8A0B0;
+  }
+  .cover-meta {
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+    padding-top: 32px;
+    border-top: 1px solid #2E2820;
+  }
+  .cover-meta-item {}
+  .cover-meta-item .label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #5C5048;
+    margin-bottom: 4px;
+  }
+  .cover-meta-item .val {
+    font-size: 14px;
+    color: #B8ACA4;
+    font-weight: 400;
+  }
+  .cover-footer {
+    padding: 24px var(--pad);
+    border-top: 1px solid #1E1B18;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative; z-index: 1;
+  }
+  .cover-footer .brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #4A4038;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .cover-footer .scroll-hint {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: #3A3028;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ── LAYOUT ── */
+  .page { max-width: 1000px; margin: 0 auto; padding: 0 var(--pad); }
+  .section {
+    padding: 80px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .section:last-of-type { border-bottom: none; }
+
+  /* ── TYPE ── */
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; font-weight: 500;
+    letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--rose); margin-bottom: 14px;
+  }
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.12;
+    margin-bottom: 16px;
+    letter-spacing: -.3px;
+  }
+  .lead {
+    font-size: 16px;
+    color: var(--mid);
+    max-width: 580px;
+    line-height: 1.8;
+    margin-bottom: 40px;
+  }
+  p { color: var(--mid); line-height: 1.78; margin-bottom: 14px; }
+  p:last-child { margin-bottom: 0; }
+  strong { color: var(--dark); font-weight: 600; }
+
+  /* ── HIGHLIGHT BOX ── */
+  .hbox {
+    border-radius: var(--r);
+    padding: 20px 24px;
+    margin: 28px 0;
+    font-size: 15px;
+    line-height: 1.7;
+    border-left: 3px solid;
+  }
+  .hbox-rose  { background: var(--rose-lt); border-color: var(--rose); color: var(--rose-d); }
+  .hbox-gold  { background: var(--gold-lt); border-color: var(--gold); color: #6A4800; }
+  .hbox-sage  { background: var(--sage-lt); border-color: var(--sage); color: #2A4830; }
+
+  /* ── DELIVERABLES ── */
+  .deliverables { margin-top: 40px; }
+  .dlv {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 24px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: start;
+  }
+  .dlv:last-child { border-bottom: none; }
+  .dlv-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--pale);
+    line-height: 1;
+    padding-top: 4px;
+    text-align: right;
+  }
+  .dlv-body {}
+  .dlv-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  .dlv-desc { font-size: 14.5px; color: var(--mid); line-height: 1.75; }
+  .dlv-tag {
+    display: inline-block;
+    margin-top: 10px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: var(--sand);
+    color: var(--mid);
+  }
+
+  /* ── RESPONSIBILITY SPLIT ── */
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    overflow: hidden;
+    margin-top: 40px;
+  }
+  .split-col { background: var(--white); padding: 32px; }
+  .split-col.dark { background: var(--dark); }
+  .split-col-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .split-col .split-col-label { color: var(--mid); }
+  .split-col.dark .split-col-label { color: #5C5048; }
+  .split-items { list-style: none; }
+  .split-items li {
+    font-size: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    line-height: 1.5;
+  }
+  .split-col.dark .split-items li { border-color: #2E2820; color: #9A8E86; }
+  .split-col .split-items li { color: var(--mid); }
+  .split-items li:last-child { border-bottom: none; }
+  .split-items li .ico { flex-shrink: 0; font-size: 14px; margin-top: 1px; }
+
+  /* ── PROMOS ── */
+  .promos { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 40px; }
+  .promo-card {
+    border-radius: var(--r);
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .promo-top {
+    padding: 28px 28px 20px;
+  }
+  .promo-card:first-child .promo-top { background: var(--rose-lt); }
+  .promo-card:last-child .promo-top  { background: var(--gold-lt); }
+  .promo-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+    display: inline-block;
+  }
+  .promo-card:first-child .promo-badge { background: rgba(184,64,96,.12); color: var(--rose); }
+  .promo-card:last-child .promo-badge  { background: rgba(160,120,48,.14); color: var(--gold); }
+  .promo-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  .promo-angle {
+    font-size: 13px;
+    color: var(--mid);
+    font-style: italic;
+  }
+  .promo-body {
+    padding: 20px 28px 24px;
+    background: var(--white);
+  }
+  .promo-objective {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 8px;
+  }
+  .promo-offer {
+    font-size: 14.5px;
+    color: var(--dark);
+    line-height: 1.7;
+    margin-bottom: 14px;
+    padding: 12px 16px;
+    background: var(--sand);
+    border-radius: 6px;
+    font-style: italic;
+  }
+  .promo-metric {
+    font-size: 13px;
+    color: var(--mid);
+    line-height: 1.6;
+  }
+  .promo-metric strong { color: var(--dark); }
+
+  /* ── ADS ── */
+  .ads { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; }
+  .ad-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 24px;
+  }
+  .ad-n {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--rose-lt);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px; font-weight: 500;
+    color: var(--rose);
+    margin-bottom: 14px;
+  }
+  .ad-title { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+  .ad-angle { font-size: 12.5px; color: var(--mid); font-style: italic; margin-bottom: 12px; }
+  .ad-copy {
+    font-size: 13.5px;
+    color: var(--mid);
+    background: var(--sand);
+    border-radius: 6px;
+    padding: 10px 14px;
+    line-height: 1.65;
+    font-style: italic;
+  }
+
+  /* ── PRICING ── */
+  .price-block {
+    background: var(--dark);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-top: 40px;
+  }
+  .price-top {
+    padding: 48px 48px 36px;
+    border-bottom: 1px solid #2A2420;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .price-amount {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+  }
+  .price-amount span {
+    font-size: 28px;
+    font-weight: 300;
+    color: #6A5E56;
+    font-family: 'Outfit', sans-serif;
+  }
+  .price-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: #4A3E38;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .price-note { font-size: 13px; color: #5A4E48; max-width: 360px; line-height: 1.6; }
+  .price-payments {
+    padding: 32px 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+  .pp {
+    padding: 24px;
+    border-radius: 8px;
+  }
+  .pp-1 { background: rgba(184,64,96,.08); }
+  .pp-2 { background: rgba(255,255,255,.03); }
+  .pp-pct {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .pp-1 .pp-pct { color: var(--rose); }
+  .pp-2 .pp-pct { color: #4A3E38; }
+  .pp-label { font-size: 13px; color: #6A5E56; line-height: 1.5; }
+  .pp-amount {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: #9A8E86;
+    margin-top: 8px;
+  }
+  .price-caveat {
+    padding: 20px 48px 32px;
+    font-size: 13px;
+    color: #4A3E38;
+    border-top: 1px solid #1E1A18;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .price-caveat::before {
+    content: '※';
+    color: var(--rose);
+    flex-shrink: 0;
+    font-size: 14px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 720px) {
+    :root { --pad: 24px; }
+    .cover h1 { font-size: 42px; }
+    .split, .promos, .ads { grid-template-columns: 1fr; }
+    .price-top, .price-payments { padding: 32px 24px; }
+    .price-payments { grid-template-columns: 1fr; }
+    .price-amount { font-size: 52px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ COVER ══ -->
+<div class="cover">
+  <div class="cover-noise"></div>
+  <div class="cover-accent"></div>
+  <div class="cover-accent-2"></div>
+
+  <div class="cover-body">
+    <div class="cover-tag">Propuesta comercial · Mes 1</div>
+    <h1>
+      Sistema de<br>
+      <strong>Captación</strong> y<br>
+      <em>Retención</em>
+    </h1>
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <div class="label">Para</div>
+        <div class="val">Salón Milagros Posh · Martha Galeano</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="label">Inversión</div>
+        <div class="val">$750.000 COP · Mes 1</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="label">Entregables</div>
+        <div class="val">6 · más 2 estrategias de promo</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover-footer">
+    <div class="brand">Milagros Posh</div>
+    <div class="scroll-hint">↓ Continuar leyendo</div>
+  </div>
+</div>
+
+<!-- ══ OBJETIVO ══ -->
+<div class="page">
+<div class="section">
+  <div class="eyebrow">El punto de partida</div>
+  <h2>Objetivo del sistema</h2>
+  <p class="lead">Pasar del papel a un sistema digital predecible que atraiga clientas nuevas mediante publicidad, reactive a las clientas antiguas y garantice orden en la atención y flujo de caja a corto plazo.</p>
+
+  <div class="hbox hbox-rose">
+    <strong>Contexto clave:</strong> Después de 2 meses de remodelación, el salón tiene un espacio renovado, nuevo personal y servicios ampliados — pero esa inversión no está siendo comunicada digitalmente. Este plan convierte la remodelación en el activo de marketing más poderoso del mes 1.
+  </div>
+</div>
+
+<!-- ══ ENTREGABLES ══ -->
+<div class="section">
+  <div class="eyebrow">Entregables del mes 1</div>
+  <h2>Lo que se construye</h2>
+  <p class="lead">Seis bloques de trabajo concretos. Todo queda entregado antes del encendido de las campañas.</p>
+
+  <div class="deliverables">
+
+    <div class="dlv">
+      <div class="dlv-num">01</div>
+      <div class="dlv-body">
+        <div class="dlv-title">Reunión de Onboarding — Kick-off</div>
+        <div class="dlv-desc">Sesión inicial para organizar los accesos a plataformas, recopilar la información clave del negocio (servicios, precios, horarios, personal) y recibir el brochure o brandbook de la marca Milagros Posh. Es la base de todo lo que viene después.</div>
+        <span class="dlv-tag">Sesión 1:1</span>
+      </div>
+    </div>
+
+    <div class="dlv">
+      <div class="dlv-num">02</div>
+      <div class="dlv-body">
+        <div class="dlv-title">Organización de Base de Datos</div>
+        <div class="dlv-desc">Entrega de una matriz de trabajo clara para digitalizar el histórico del salón con las métricas que realmente importan.</div>
+        <div style="margin-top:14px;">
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <span style="background:var(--sand); border:1px solid var(--line); padding:5px 12px; border-radius:6px; font-family:'DM Mono',monospace; font-size:11px; color:var(--mid);">Fecha</span>
+            <span style="background:var(--sand); border:1px solid var(--line); padding:5px 12px; border-radius:6px; font-family:'DM Mono',monospace; font-size:11px; color:var(--mid);">Nombre</span>
+            <span style="background:var(--sand); border:1px solid var(--line); padding:5px 12px; border-radius:6px; font-family:'DM Mono',monospace; font-size:11px; color:var(--mid);">Servicio</span>
+            <span style="background:var(--sand); border:1px solid var(--line); padding:5px 12px; border-radius:6px; font-family:'DM Mono',monospace; font-size:11px; color:var(--mid);">Horario</span>
+            <span style="background:var(--sand); border:1px solid var(--line); padding:5px 12px; border-radius:6px; font-family:'DM Mono',monospace; font-size:11px; color:var(--mid);">Consumo</span>
+            <span style="background:var(--sand); border:1px solid var(--line); padding:5px 12px; border-radius:6px; font-family:'DM Mono',monospace; font-size:11px; color:var(--mid);">Costo del servicio</span>
+          </div>
+        </div>
+        <span class="dlv-tag">Entregable digital</span>
+      </div>
+    </div>
+
+    <div class="dlv">
+      <div class="dlv-num">03</div>
+      <div class="dlv-body">
+        <div class="dlv-title">Configuración del Portafolio Comercial</div>
+        <div class="dlv-desc">Estructuración digital de los servicios y precios del salón para que estén optimizados, claros y listos para compartirse en WhatsApp y redes sociales. El portafolio es la herramienta de venta que el equipo usa desde el primer día.</div>
+        <span class="dlv-tag">Documento + versión WhatsApp</span>
+      </div>
+    </div>
+
+    <div class="dlv">
+      <div class="dlv-num">04</div>
+      <div class="dlv-body">
+        <div class="dlv-title">Creación de Ofertas para Tráfico</div>
+        <div class="dlv-desc">Diseño estratégico de dos promociones irresistibles — una orientada a reactivar la base actual de clientas y otra a adquirir nuevas compradoras a costo rentable. Incluyen guión de comunicación, condiciones, límite de cupos y métricas de éxito.</div>
+        <span class="dlv-tag">2 ofertas completas → ver abajo</span>
+      </div>
+    </div>
+
+    <div class="dlv">
+      <div class="dlv-num">05</div>
+      <div class="dlv-body">
+        <div class="dlv-title">Guiones para 4 Creativos de Ads</div>
+        <div class="dlv-desc">Redacción de los textos exactos y la estructura visual de 4 videos publicitarios enfocados en captación local para el sur de Cali. Cada guión incluye encuadre, texto en pantalla y copy del anuncio. Listos para grabar con el celular — sin equipo profesional.</div>
+        <span class="dlv-tag">4 guiones listos para grabar</span>
+      </div>
+    </div>
+
+    <div class="dlv">
+      <div class="dlv-num">06</div>
+      <div class="dlv-body">
+        <div class="dlv-title">Creación de Campaña Publicitaria</div>
+        <div class="dlv-desc">Montaje técnico, segmentación geográfica hiperlocal para el sur de Cali (radio 5 km, mujeres 25–52 años) y lanzamiento de los anuncios en Meta Ads. La campaña arranca únicamente cuando todos los entregables anteriores están validados.</div>
+        <span class="dlv-tag">Meta Ads · Encendido final</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ PROMOS ══ -->
+<div class="section">
+  <div class="eyebrow">Entregable 04 — Detalle</div>
+  <h2>Las dos ofertas de tráfico</h2>
+  <p class="lead">Una reactiva a quien ya las conoce. La otra convierte a clientas actuales en canal de adquisición. Juntas cubren los dos momentos del embudo que más rápido generan caja.</p>
+
+  <div class="promos">
+
+    <div class="promo-card">
+      <div class="promo-top">
+        <span class="promo-badge">Fidelización · Reactivación</span>
+        <div class="promo-title">Oferta<br>"Tiempo en Familia"</div>
+        <div class="promo-angle">Mamá e hija — el lujo de compartir</div>
+      </div>
+      <div class="promo-body">
+        <div class="promo-objective">La oferta</div>
+        <div class="promo-offer">"Solo porque ya eres parte de la familia Milagros Posh, este sábado invita a tu mamá (o a tu hija) — paquete cerrado de spa de manos, pies y repolarización para ambas. El servicio de ella tiene un 50% de cobertura por nuestra cuenta."</div>
+        <div class="promo-objective" style="margin-top:14px;">Por qué funciona</div>
+        <p class="promo-metric">Activa el vínculo emocional más fuerte de la clienta. No es una oferta de precio — es una invitación a vivir algo juntas. Ese encuadre hace que rechazarla se sienta como rechazar tiempo con la persona que ama. <strong>Genera segunda visita garantizada</strong> y mide si la hija o la mamá nueva se vuelve clienta propia.</p>
+      </div>
+    </div>
+
+    <div class="promo-card">
+      <div class="promo-top">
+        <span class="promo-badge">Captación · Referidos</span>
+        <div class="promo-title">Oferta<br>"Trae a tu Cómplice"</div>
+        <div class="promo-angle">Amiga o pareja — adquisición a costo cero</div>
+      </div>
+      <div class="promo-body">
+        <div class="promo-objective">La oferta</div>
+        <div class="promo-offer">"Trae a tu mejor amiga o a tu pareja a un cambio de look. Ella (o él) paga su servicio — y nosotros te regalamos el tuyo. Solo 10 cupos disponibles esta semana."</div>
+        <div class="promo-objective" style="margin-top:14px;">Por qué funciona</div>
+        <p class="promo-metric">Convierte a cada clienta activa en un canal de adquisición pagado por el salón al costo de un servicio — mucho más barato que un lead frío de pauta. <strong>Los 10 cupos crean escasez real y urgencia genuina.</strong> La métrica clave: cuántas de las "cómplices" nuevas regresan solas a los 30 días. Eso mide la calidad del servicio mejor que cualquier encuesta.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ ADS ══ -->
+<div class="section">
+  <div class="eyebrow">Entregable 05 — Vista previa</div>
+  <h2>Los 4 guiones de video</h2>
+  <p class="lead">Cada pieza tiene un ángulo diferente y ataca un dolor específico del público. Juntas cubren todo el espectro: confianza, tiempo, experiencia y ubicación.</p>
+
+  <div class="ads">
+    <div class="ad-card">
+      <div class="ad-n">01</div>
+      <div class="ad-title">La Historia de Martha</div>
+      <div class="ad-angle">Autoridad personal · Conexión emocional</div>
+      <div class="ad-copy">"Hace 5 años abrí este espacio en Capri con una silla. Hoy renovamos todo para que las mujeres del sur tengan el nivel que merecen sin salir del barrio."</div>
+    </div>
+    <div class="ad-card">
+      <div class="ad-n">02</div>
+      <div class="ad-title">El Ecosistema Todo en Uno</div>
+      <div class="ad-angle">Dolor de tiempo · Fricción eliminada</div>
+      <div class="ad-copy">"El sábado es tuyo, no para pasarlo en el tráfico. Cabello, uñas y estética en un solo lugar, en tu barrio."</div>
+    </div>
+    <div class="ad-card">
+      <div class="ad-n">03</div>
+      <div class="ad-title">La Experiencia</div>
+      <div class="ad-angle">Prueba social visual · El espacio renovado</div>
+      <div class="ad-copy">"Un espacio diseñado para apagar el celular y desconectar 2 horas. El café, la silla, el diagnóstico capilar. Todo pensado para ti."</div>
+    </div>
+    <div class="ad-card">
+      <div class="ad-n">04</div>
+      <div class="ad-title">Ubicación Estratégica</div>
+      <div class="ad-angle">Geo-captación · Barrio invisible resuelto</div>
+      <div class="ad-copy">"Si vives cerca a Unicentro o en Capri, este ya es tu nuevo salón. 5 años aquí — y muchas de sus vecinas apenas nos están descubriendo."</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ COMPROMISO ══ -->
+<div class="section">
+  <div class="eyebrow">El pacto de trabajo</div>
+  <h2>Compromiso "Cero Fricción"</h2>
+  <p class="lead">Para que el sistema se implemente sin interrumpir la operación del salón, las responsabilidades quedan divididas desde el primer día.</p>
+
+  <div class="split">
+    <div class="split-col dark">
+      <div class="split-col-label">Nosotros nos encargamos de</div>
+      <ul class="split-items">
+        <li><span class="ico">⚙️</span> Toda la configuración técnica de las plataformas</li>
+        <li><span class="ico">📊</span> Montaje y lanzamiento de las campañas publicitarias</li>
+        <li><span class="ico">🗂️</span> Estructuración del portafolio comercial digital</li>
+        <li><span class="ico">✍️</span> Redacción de todos los guiones y estrategias</li>
+        <li><span class="ico">🎯</span> Diseño de las ofertas de tráfico con sus condiciones</li>
+        <li><span class="ico">📐</span> Segmentación geográfica y configuración de la pauta</li>
+      </ul>
+    </div>
+    <div class="split-col">
+      <div class="split-col-label">El equipo de Milagros Posh se encarga de</div>
+      <ul class="split-items">
+        <li><span class="ico">📋</span> Llenar la matriz con el histórico de su base de datos — solo ellas conocen esa información</li>
+        <li><span class="ico">🎬</span> Grabar los 4 videos siguiendo los guiones entregados — con el celular</li>
+        <li><span class="ico">💬</span> Atender los mensajes de las clientas cuando las campañas comiencen a rodar</li>
+      </ul>
+      <div class="hbox hbox-sage" style="margin-top:20px; font-size:13.5px;">
+        <strong>Regla de oro:</strong> El sistema absorbe el trabajo pesado. El equipo solo opera el resultado.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PRECIO ══ -->
+<div class="section">
+  <div class="eyebrow">Inversión</div>
+  <h2>Valor del sistema</h2>
+  <p class="lead">Un solo pago estructurado en dos momentos, atado a los hitos de entrega reales.</p>
+
+  <div class="price-block">
+    <div class="price-top">
+      <div>
+        <div class="price-label">Valor total · Mes 1</div>
+        <div class="price-amount">$750<span>.000 COP</span></div>
+      </div>
+      <div>
+        <p class="price-note">Todo lo descrito arriba: kick-off, base de datos, portafolio, dos ofertas, 4 guiones y montaje + encendido de campañas publicitarias.</p>
+      </div>
+    </div>
+
+    <div class="price-payments">
+      <div class="pp pp-1">
+        <div class="pp-pct">60%</div>
+        <div class="pp-label">Para iniciar el setup, la reunión de arranque y toda la organización estructural</div>
+        <div class="pp-amount">$450.000 COP · Al firmar</div>
+      </div>
+      <div class="pp pp-2">
+        <div class="pp-pct" style="color:#4A3E38;">40%</div>
+        <div class="pp-label" style="color:#4A3E38;">Contra entrega de la configuración final y el encendido de las campañas publicitarias</div>
+        <div class="pp-amount">$300.000 COP · Al lanzar</div>
+      </div>
+    </div>
+
+    <div class="price-caveat">
+      El presupuesto de inversión en pauta se paga directamente a la plataforma publicitaria (Meta Ads) — no está incluido en este valor. Monto recomendado para el sur de Cali: $80.000–$150.000 COP por mes.
+    </div>
+  </div>
+</div>
+
+</div><!-- /page -->
+
+</body>
+</html>
